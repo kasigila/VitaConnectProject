@@ -1,0 +1,255 @@
+/* VitaConnect demo styling.
+   Kept deliberately plain: charcoal, off-white, and the dark red from
+   Karen's brand. Clinical and calm beats colourful here, this is a
+   health tool, not a landing page trying to sell something. */
+
+:root {
+  --ink: #232323;
+  --ink-soft: #4a4a4a;
+  --paper: #faf8f5;
+  --card: #ffffff;
+  --line: #ddd6cc;
+  --accent: #990000;
+  --accent-dark: #6f0000;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+
+.site-header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 40px 0 32px;
+  border-bottom: 4px solid var(--accent);
+}
+
+.brand {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e8b4b4;
+}
+
+.site-header h1 {
+  margin: 0 0 10px;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.tagline {
+  margin: 0;
+  max-width: 620px;
+  color: #d9d4cc;
+}
+
+/* Disclaimer */
+
+.disclaimer {
+  margin: 28px 0 8px;
+  padding: 14px 18px;
+  background: #fdf1f1;
+  border: 1px solid var(--accent);
+  border-left: 6px solid var(--accent);
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+/* Sections and forms */
+
+section { margin: 36px 0; }
+
+h2 { font-size: 1.4rem; margin: 0 0 8px; }
+h4 { margin: 18px 0 6px; }
+
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px 18px;
+  margin: 20px 0;
+  background: var(--card);
+}
+
+legend { font-weight: 600; padding: 0 6px; }
+
+.hint { color: var(--ink-soft); font-size: 0.92rem; }
+
+.symptom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px 16px;
+}
+
+.symptom {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.symptom:hover { background: var(--paper); }
+.symptom input { margin-top: 4px; }
+
+/* Red flags get a quiet red marker, nothing flashy. The point is that
+   a person scanning the list can see which ones are serious. */
+.symptom-redflag { border: 1px solid #e5c4c4; background: #fdf6f6; }
+.redflag-tag {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.field { flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; }
+.field label { font-weight: 600; font-size: 0.92rem; }
+
+.field input,
+.field select {
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 1rem;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.field input:focus,
+.field select:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button {
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 11px 20px;
+}
+
+.button-primary {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent-dark);
+  font-weight: 600;
+}
+
+.button-primary:hover { background: var(--accent-dark); }
+
+.button-secondary {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--ink-soft);
+}
+
+.button-secondary:hover { background: var(--paper); }
+
+/* Result. The band colour does the talking: red, amber, blue, green,
+   in that order down the levels. */
+
+.result {
+  margin-top: 24px;
+  padding: 20px 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 10px solid var(--ink-soft);
+  border-radius: 6px;
+}
+
+.result h3 { margin: 0 0 8px; font-size: 1.5rem; text-transform: capitalize; }
+.result ul, .result ol { margin: 6px 0 0; padding-left: 22px; }
+.result-disclaimer { margin-top: 18px; font-size: 0.88rem; color: var(--ink-soft); }
+
+.result-emergency { border-top-color: #b00020; }
+.result-emergency h3 { color: #b00020; }
+.result-urgent { border-top-color: #e07b00; }
+.result-urgent h3 { color: #9a5200; }
+.result-routine { border-top-color: #2456a6; }
+.result-routine h3 { color: #2456a6; }
+.result-self-care { border-top-color: #1e7d32; }
+.result-self-care h3 { color: #1e7d32; }
+
+/* Clinics */
+
+.clinic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.clinic-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+}
+
+.clinic-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.clinic-card p { margin: 3px 0; font-size: 0.94rem; }
+
+.sample-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  padding: 1px 6px;
+  margin-bottom: 8px;
+}
+
+.tele-yes { color: #1e7d32; font-weight: 600; }
+.tele-no { color: var(--ink-soft); }
+
+/* Footer */
+
+.site-footer {
+  margin-top: 48px;
+  padding: 26px 0 34px;
+  background: var(--ink);
+  color: #d9d4cc;
+  font-size: 0.92rem;
+}
+
+.site-footer a { color: #f0c9c9; }
+
+/* Small screens: stack the rows and let the grids go single column.
+   The grids mostly handle themselves with auto-fill, this is just the
+   flex rows and the header text. */
+
+@media (max-width: 560px) {
+  .site-header h1 { font-size: 1.6rem; }
+  .form-row { flex-direction: column; }
+  .field { flex-basis: auto; }
+}

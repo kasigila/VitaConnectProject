@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VitaConnect demo - remote diagnostics prototype</title>
+<meta name="description" content="Browser demo for VitaConnect, a remote diagnostics prototype. Rule-based symptom triage, optional vital signs, and a sample clinic lookup. Prototype only, not medical advice.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand">VitaConnect</p>
+    <h1>Remote diagnostics, shown working</h1>
+    <p class="tagline">This is the live demo for VitaConnect, a remote diagnostics prototype that is part of the ImaraCare work. It runs the same rule-based triage logic as the Python version, right here in your browser.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- The disclaimer goes up top on purpose. Anyone landing here should
+       see it before they touch the form, not after. -->
+  <div class="disclaimer" role="note">
+    <strong>Prototype demo, not medical advice.</strong>
+    VitaConnect is a student-built prototype. The triage rules are simplified, the clinic directory is sample data, and nothing here replaces a clinician. If you are actually unwell and worried, contact a real medical service.
+  </div>
+
+  <section aria-labelledby="symptoms-heading">
+    <h2 id="symptoms-heading">1. Check symptoms</h2>
+    <p>Tick what applies, say honestly how bad it feels overall, and run the assessment. Symptoms marked as red flags are the ones the system treats as an emergency on sight, the same list the Python code uses.</p>
+
+    <form id="assess-form">
+      <fieldset>
+        <legend>Symptoms</legend>
+        <div class="symptom-grid" id="symptom-list">
+          <!-- the checkboxes get built by app.js from the same lists the
+               Python code uses, so the two can never drift apart -->
+        </div>
+      </fieldset>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="severity">How bad does it feel overall?</label>
+          <select id="severity" name="severity">
+            <option value="mild" selected>Mild</option>
+            <option value="moderate">Moderate</option>
+            <option value="severe">Severe</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="duration">How many days has this been going on?</label>
+          <input type="number" id="duration" name="duration" min="0" step="1" value="0">
+        </div>
+
+        <div class="field">
+          <label for="age-group">Age group</label>
+          <select id="age-group" name="age-group">
+            <option value="child">Child</option>
+            <option value="adult" selected>Adult</option>
+            <option value="senior">Senior</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>2. Add vital signs (optional)</legend>
+        <p class="hint">Leave these blank if you do not have readings. If you fill them in, they feed the same assessment and can move the result up, exactly like the device readings do in the Python version. The simulate button fills the four readings the VitaConnect device prototype produces, using the same ranges as device.py. Temperature is manual only, the device prototype does not measure it.</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="vital-oxygen">Blood oxygen (%)</label>
+            <input type="number" id="vital-oxygen" min="0" max="100" step="0.1" placeholder="e.g. 98">
+          </div>
+          <div class="field">
+            <label for="vital-systolic">Systolic blood pressure (top number)</label>
+            <input type="number" id="vital-systolic" min="0" step="1" placeholder="e.g. 120">
+          </div>
+          <div class="field">
+            <label for="vital-diastolic">Diastolic blood pressure (bottom number)</label>
+            <input type="number" id="vital-diastolic" min="0" step="1" placeholder="e.g. 80">
+          </div>
+          <div class="field">
+            <label for="vital-glucose">Blood glucose (mg/dL)</label>
+            <input type="number" id="vital-glucose" min="0" step="0.1" placeholder="e.g. 95">
+          </div>
+          <div class="field">
+            <label for="vital-temperature">Temperature (&deg;C)</label>
+            <input type="number" id="vital-temperature" min="0" step="0.1" placeholder="e.g. 37.0">
+          </div>
+        </div>
+        <button type="button" id="simulate-btn" class="button-secondary">Simulate a device reading</button>
+      </fieldset>
+
+      <button type="submit" class="button-primary">Run the assessment</button>
+    </form>
+
+    <div id="result" class="result" hidden aria-live="polite">
+      <h3 id="result-level"></h3>
+      <p id="result-explanation"></p>
+      <h4>Why</h4>
+      <ul id="result-reasons"></ul>
+      <div id="result-alerts-wrap" hidden>
+        <h4>Vital sign alerts</h4>
+        <ul id="result-alerts"></ul>
+      </div>
+      <h4>Recommended next steps</h4>
+      <ol id="result-steps"></ol>
+      <p class="result-disclaimer" id="result-disclaimer"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="clinics-heading">
+    <h2 id="clinics-heading">3. Find a clinic</h2>
+    <p>Once the assessment says how quickly someone should be seen, the next question is where. This is the same sample clinic directory as the Python version. <strong>Every clinic below is sample data</strong>, with placeholder phone numbers, there on purpose so nobody mistakes them for real listings.</p>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="clinic-area">Area</label>
+        <select id="clinic-area">
+          <option value="">Any area</option>
+          <option value="Downtown">Downtown</option>
+          <option value="North End">North End</option>
+          <option value="East Side">East Side</option>
+          <option value="West Side">West Side</option>
+          <option value="Online">Online</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="clinic-telemedicine">Telemedicine</label>
+        <select id="clinic-telemedicine">
+          <option value="">Either</option>
+          <option value="true">Offers telemedicine</option>
+          <option value="false">In person only</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="clinic-list" class="clinic-grid"></div>
+    <p id="clinic-empty" class="hint" hidden>No sample clinics match that combination. Try a wider search.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Full source code: <a href="https://github.com/kasigila/VitaConnectProject">github.com/kasigila/VitaConnectProject</a>. The full system also runs as a Python and Flask API (assessment.py, clinics.py, device.py, server.py); this page is the static demo of the same logic, so it can run anywhere with no server.</p>
+    <p>Prototype only. This is not medical advice and it does not replace a clinician. Clinic listings are sample data.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
